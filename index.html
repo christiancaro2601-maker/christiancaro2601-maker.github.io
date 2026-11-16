@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Christian Caro Ortiz</title>
+<meta name="description" content="Página académica de Christian Caro Ortiz. Investigación sobre bienestar docente, publicaciones y agentes de IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: columna central simétrica de lectura; títulos de sección como intertítulos centrados entre filetes; color pastel solo en marcos y etiquetas */
+:root {
+  --paper: #F6F0E4;
+  --card: #FBF7EE;
+  --ink: #3B2C2A;
+  --muted: #7A6A63;
+  --rose: #B8636B;
+  --mustard: #C2953A;
+  --powder: #9DB8C4;
+  --rose-soft: #EFD9D4;
+  --mustard-soft: #F0E2BF;
+  --powder-soft: #DCE8EC;
+  --line: #CDBFA9;
+  --display: "Jost", "Futura", "Century Gothic", "Avenir Next", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #221B1A; --card: #2A2220; --ink: #EDE3D6; --muted: #B3A497;
+  --rose: #D98C93; --mustard: #D9B060; --powder: #A9C6D2;
+  --rose-soft: #3F2D2D; --mustard-soft: #3B3222; --powder-soft: #26333A; --line: #4A3E39; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #221B1A; --card: #2A2220; --ink: #EDE3D6; --muted: #B3A497;
+  --rose: #D98C93; --mustard: #D9B060; --powder: #A9C6D2;
+  --rose-soft: #3F2D2D; --mustard-soft: #3B3222; --powder-soft: #26333A; --line: #4A3E39; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.06rem; line-height: 1.7; }
+img { max-width: 100%; }
+.wrap { max-width: 44rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--ink); text-decoration-color: var(--rose); text-underline-offset: 4px; }
+a:hover { color: var(--rose); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--mustard); outline-offset: 3px; }
+
+/* Portada: nombre, cargo rotativo y cuatro puertas de colores hacia las secciones */
+.cover { display: grid; gap: 1.4rem; padding-block: 1rem 1rem; }
+.place { font-family: var(--display); font-size: .72rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: .7rem; }
+.place::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+h1 { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; font-size: clamp(2.3rem, 10vw, 4rem); line-height: 1.02; margin: 0; }
+.ticker { margin: 0; min-height: 1.6em; font-family: var(--display); font-size: .82rem; letter-spacing: .18em; text-transform: uppercase; color: var(--rose); }
+#role { display: inline-block; transition: opacity .35s ease, transform .35s ease; }
+#role.out { opacity: 0; transform: translateY(6px); }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .6rem; }
+.doors a { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2.2rem; aspect-ratio: 3 / 4; max-width: 100%; padding: 1rem; text-decoration: none; color: var(--ink); border: 1px solid var(--line); overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
+.doors a span { font-family: var(--display); font-size: .78rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; position: relative; }
+.doors a::after { content: "→"; position: absolute; right: 1rem; bottom: .9rem; font-family: var(--display); opacity: 0; transform: translateX(-6px); transition: opacity .3s ease, transform .3s ease; }
+.doors a:hover, .doors a:focus-visible { transform: translateY(-4px); box-shadow: 0 6px 0 var(--line); }
+.doors a:hover::after, .doors a:focus-visible::after { opacity: 1; transform: none; }
+.d1 { background: var(--rose-soft); } .d2 { background: var(--mustard-soft); } .d3 { background: var(--powder-soft); } .d4 { background: var(--card); }
+.sh { display: block; width: 2.6rem; height: 2.6rem; transition: transform .45s ease; }
+.circle { border-radius: 50%; background: var(--rose); }
+.square { background: var(--mustard); }
+.tri { width: 0; height: 0; border-left: 1.4rem solid transparent; border-right: 1.4rem solid transparent; border-bottom: 2.5rem solid var(--powder); }
+.line { height: 2px; width: 2.8rem; margin-top: 1.2rem; background: var(--ink); }
+.doors a:hover .sh, .doors a:focus-visible .sh { transform: rotate(90deg) scale(1.08); }
+.doors a:hover .circle, .doors a:focus-visible .circle { transform: scale(1.18); }
+@media (min-width: 640px) { .doors { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Secciones */
+section { padding-block: 2.75rem 0; }
+h2 { font-family: var(--display); font-weight: 500; font-size: .82rem; letter-spacing: .3em; text-transform: uppercase; color: var(--rose); margin: 0 0 1.5rem; display: flex; align-items: center; gap: 1rem; text-align: center; }
+h2::before, h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.col p { margin: 0 0 1rem; }
+.col p:last-child { margin-bottom: 0; }
+h3 { font-family: var(--body); font-weight: 600; font-size: 1.12rem; line-height: 1.35; margin: 0 0 .3rem; text-wrap: balance; }
+
+/* Trabajos */
+.works { display: grid; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
+.works p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.status { display: inline-block; font-family: var(--display); font-size: .66rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--mustard); margin-bottom: .2rem; }
+
+/* Agentes */
+.intro { color: var(--muted); }
+.agent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; align-items: start; margin-top: 1.4rem; padding: 1.2rem; background: var(--rose-soft); border: 1px solid var(--line); transition: transform .3s ease; }
+.agent:hover { transform: translateY(-3px); }
+.agent h3 { font-family: var(--display); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.agent h3 b { font-weight: 600; color: var(--rose); }
+.agent-mark { display: grid; grid-template-columns: repeat(2, .9rem); gap: .25rem; padding-top: .2rem; }
+.agent-mark i { width: .9rem; height: .9rem; border-radius: 50% 50% 50% 0; background: var(--rose); }
+.agent-mark i:nth-child(2) { background: var(--mustard); }
+.agent-mark i:nth-child(3) { background: var(--powder); grid-column: 1 / span 2; justify-self: center; }
+.agent p { margin: 0; }
+.agent .agent-link { margin-top: .8rem; font-family: var(--display); font-size: .78rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+
+/* Contacto */
+.contact { display: grid; gap: 0; background: var(--card); border: 1px solid var(--line); padding: .4rem 1.1rem; }
+.row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; padding-block: .75rem; }
+.row + .row { border-top: 1px dotted var(--line); }
+.row .k { font-family: var(--display); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); width: 100%; }
+.row .v { user-select: all; overflow-wrap: anywhere; }
+button.copy { font-family: var(--display); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; background: none; border: 1px solid var(--rose); color: var(--rose); padding: .25rem .7rem; cursor: pointer; }
+button.copy:hover { background: var(--rose); color: var(--card); }
+
+footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); text-align: center; font-family: var(--display); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+@media (min-width: 640px) {
+  .wrap { padding-block: 3.5rem 5rem; }
+  .row .k { width: 9.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="cover">
+    <div class="place">Chillán · Ñuble</div>
+    <h1>Christian<br>Caro Ortiz</h1>
+    <p class="ticker" aria-live="polite"><span id="role">Profesor de Filosofía</span></p>
+    <nav class="doors" aria-label="Secciones">
+      <a href="#investigacion" class="d1"><i class="sh circle"></i><span>Investigación</span></a>
+      <a href="#publicaciones" class="d2"><i class="sh square"></i><span>Publicaciones</span></a>
+      <a href="#agentes" class="d3"><i class="sh tri"></i><span>Agentes de IA</span></a>
+      <a href="#contacto" class="d4"><i class="sh line"></i><span>Contacto</span></a>
+    </nav>
+  </header>
+
+  <section id="presentacion">
+    <h2>Sobre mí</h2>
+    <div class="col">
+      <p>Soy profesor de Filosofía y magíster en Psicología Educativa. Curso el Doctorado en Educación en Consorcio y trabajo en diseño curricular de programas de postgrado.</p>
+    </div>
+  </section>
+
+  <section id="investigacion">
+    <h2>Investigación</h2>
+    <div class="col">
+      <p>Estudio el bienestar y el malestar de docentes de enseñanza media en Ñuble. A la mirada individual le sumo una lectura comunitaria y territorial, desde el pensamiento latinoamericano.</p>
+    </div>
+  </section>
+
+  <section id="publicaciones">
+    <h2>Publicaciones</h2>
+    <ul class="works col">
+      <li>
+        <span class="status">Artículo · 2026</span>
+        <h3><a href="https://doi.org/10.22320/reined.v8i1.7854">Malestar docente en educación secundaria. Reflexión pedagógica desde la experiencia docente</a></h3>
+        <p>Caro Ortiz, C. (2026). <i>Revista Reflexión e Investigación Educacional</i>, 8(1), 1–9. https://doi.org/10.22320/reined.v8i1.7854</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="agentes">
+    <h2>Agentes de IA</h2>
+    <div class="col">
+      <p class="intro">Herramientas que diseño para acompañar el bienestar docente, el trabajo curricular y mis asignaturas.</p>
+      <article class="agent">
+        <div class="agent-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="agent-body">
+          <span class="status">Bienestar docente</span>
+          <h3><b>Bot</b>ánica</h3>
+          <p>Agente que apoya a profesores jefes de enseñanza media en la organización de su trabajo, para reducir la carga administrativa y cuidar su bienestar.</p>
+          <p class="agent-link"><a href="https://christiancaro2601-maker.github.io/botanica-jefatura/" target="_blank" rel="noopener">Abrir Botánica →</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="contact col">
+      <div class="row"><span class="k">Correo</span><span class="v" id="mail">chricaro@gmail.com</span><button class="copy" id="copy-mail" type="button">Copiar</button></div>
+      <div class="row"><span class="k">ORCID</span><a class="v" href="https://orcid.org/0009-0004-0525-0663">0009-0004-0525-0663</a></div>
+    </div>
+  </section>
+
+  <footer>Última actualización noviembre de 2026</footer>
+</div>
+
+<script>
+(function () {
+  var roles = ['Profesor de Filosofía', 'Magíster en Psicología Educativa', 'Doctorando en Educación'];
+  var el = document.getElementById('role'), i = 0;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function () {
+    el.classList.add('out');
+    setTimeout(function () { i = (i + 1) % roles.length; el.textContent = roles[i]; el.classList.remove('out'); }, 350);
+  }, 2800);
+})();
+document.getElementById('copy-mail').addEventListener('click', function () {
+  var b = this, t = document.getElementById('mail');
+  function sel() { var r = document.createRange(); r.selectNodeContents(t); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  try {
+    navigator.clipboard.writeText(t.textContent).then(function () { b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1600); }, sel);
+  } catch (e) { sel(); }
+});
+</script>
+</body>
+</html>
