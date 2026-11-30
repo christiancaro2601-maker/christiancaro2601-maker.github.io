@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Botánica · Christian Caro Ortiz</title>
+<meta name="description" content="Botánica, un agente que ordena el trabajo de jefatura con las reglas de cada liceo. Proceso de diseño con IA generativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Jost:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* VOICE    sobrio y cálido, como el resto del sitio personal
+   IDEA     un cuaderno de jardín, la ficha del proyecto con Botánica creciendo dentro
+   PICTURE  Botánica funcionando en un celular y un jardín que crece con las fases
+   COLOUR   papel del sitio, con copihue, lavanda, ocre y azulillo de Botánica
+   LAYOUT   columna de lectura, con el celular y el jardín más anchos que el texto */
+:root {
+  --paper: #F6F0E4; --card: #FBF7EE; --ink: #3B2C2A; --muted: #7A6A63; --line: #CDBFA9;
+  --rose: #B8636B; --rose-soft: #EFD9D4; --pending: #F7E7A6;
+  --copihue: #B5473A; --lavanda: #7B6AA8; --ocre: #C8902E; --azulillo: #4F72A8; --tallo: #7A8668;
+  --copihue-soft: #F3DEDA; --lavanda-soft: #E7E2F1; --ocre-soft: #F4E7CC; --azulillo-soft: #DFE6F1;
+  --soil: #8C7A6B;
+  --display: "Jost", "Futura", "Century Gothic", "Avenir Next", sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --brand: "Fraunces", "Source Serif 4", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #221B1A; --card: #2A2220; --ink: #EDE3D6; --muted: #B3A497; --line: #4A3E39;
+  --rose: #D98C93; --rose-soft: #3F2D2D; --pending: #5A4A1E;
+  --copihue: #D9776A; --lavanda: #A596D0; --ocre: #D9AC57; --azulillo: #7F9FD3; --tallo: #9AA889;
+  --copihue-soft: #3E2824; --lavanda-soft: #2E2A3B; --ocre-soft: #3A3022; --azulillo-soft: #26303F;
+  --soil: #6B5D51; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #221B1A; --card: #2A2220; --ink: #EDE3D6; --muted: #B3A497; --line: #4A3E39;
+  --rose: #D98C93; --rose-soft: #3F2D2D; --pending: #5A4A1E;
+  --copihue: #D9776A; --lavanda: #A596D0; --ocre: #D9AC57; --azulillo: #7F9FD3; --tallo: #9AA889;
+  --copihue-soft: #3E2824; --lavanda-soft: #2E2A3B; --ocre-soft: #3A3022; --azulillo-soft: #26303F;
+  --soil: #6B5D51; color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.06rem; line-height: 1.7; overflow-x: clip; }
+.wrap { max-width: 44rem; margin: 0 auto; padding-block: 1.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wide { max-width: 58rem; margin-inline: auto; }
+a { color: var(--ink); text-decoration-color: var(--copihue); text-underline-offset: 4px; }
+a:hover { color: var(--copihue); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ocre); outline-offset: 3px; }
+.label { font-family: var(--display); font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+
+.back { display: inline-flex; gap: .5rem; font-family: var(--display); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--copihue); }
+
+/* Portada con el nombre en la letra de Botánica */
+.cover { display: grid; gap: 1rem; padding-block: 2.5rem 1rem; }
+.cover-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+h1 { font-family: var(--brand); font-weight: 400; font-size: clamp(3rem, 13vw, 5rem); line-height: .95; letter-spacing: -.01em; margin: 0; }
+h1 b { color: var(--copihue); font-weight: 600; }
+.sprig { width: clamp(70px, 18vw, 110px); height: auto; flex: none; }
+.lede { margin: 0; font-size: clamp(1.1rem, 2.6vw, 1.28rem); line-height: 1.5; font-style: italic; }
+.meta { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
+.chip { font-family: var(--display); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; }
+.chip.c1 { background: var(--copihue-soft); color: var(--copihue); }
+.chip.c2 { background: var(--lavanda-soft); color: var(--lavanda); }
+.chip.c3 { background: var(--ocre-soft); color: var(--ocre); }
+.chip.c4 { background: var(--azulillo-soft); color: var(--azulillo); }
+
+section { padding-block: 2.75rem 0; }
+h2 { font-family: var(--display); font-weight: 500; font-size: .82rem; letter-spacing: .3em; text-transform: uppercase; color: var(--copihue); margin: 0 0 1.5rem; display: flex; align-items: center; gap: 1rem; text-align: center; }
+h2::before, h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+p { margin: 0 0 1rem; }
+
+/* Pruébalo: Botánica en un celular */
+.demo { display: grid; gap: 1.6rem; align-items: center; margin-top: 1.4rem; }
+.phone { position: relative; width: min(100%, 360px); height: 680px; margin-inline: auto; padding: 12px; border-radius: 42px; background: var(--ink); box-shadow: 0 18px 40px -18px rgba(59,44,42,.55); }
+.phone::before { content: ""; position: absolute; top: 20px; left: 50%; width: 84px; height: 6px; margin-left: -42px; border-radius: 6px; background: rgba(255,255,255,.22); z-index: 2; }
+.screen { width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #F8F6F1; }
+.screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+.screen .off { height: 100%; display: grid; place-content: center; gap: 1rem; padding: 2rem; text-align: center; color: #64625A; font-family: var(--display); font-size: .9rem; line-height: 1.5; }
+.cases { display: grid; gap: .7rem; order: -1; }
+.case { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem; align-items: start; width: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); border-left: 0; background: var(--card); text-align: left; font: inherit; color: inherit; cursor: pointer; position: relative; transition: transform .25s ease, box-shadow .25s ease; }
+.case::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--k); }
+.case:hover { transform: translateX(4px); box-shadow: -4px 0 0 var(--k); }
+.case[aria-pressed="true"] { background: var(--ks); }
+.case .n { font-family: var(--brand); font-weight: 600; font-size: 1.6rem; line-height: 1; color: var(--k); }
+.case .label { color: var(--k); }
+.case p { margin: .25rem 0 0; }
+.case small { display: block; margin-top: .3rem; color: var(--muted); font-size: .88rem; }
+.case.k1 { --k: var(--lavanda); --ks: var(--lavanda-soft); }
+.case.k2 { --k: var(--copihue); --ks: var(--copihue-soft); }
+.status { min-height: 1.5em; margin: .2rem 0 0; color: var(--muted); font-style: italic; font-size: .95rem; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 1.4rem; background: var(--ink); color: var(--paper); text-decoration: none; font-family: var(--display); font-size: .82rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; border: 1px solid var(--ink); transition: transform .25s ease, box-shadow .25s ease; }
+.btn:hover { color: var(--paper); transform: translateY(-3px); box-shadow: 0 5px 0 var(--line); }
+.btn.alt { background: transparent; color: var(--ink); }
+.btn.alt:hover { color: var(--copihue); }
+
+/* Cómo se diseñó: el jardín */
+.garden { margin-top: 1rem; }
+.beds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .2rem; align-items: end; padding-bottom: .4rem; border-bottom: 3px solid var(--soil); position: relative; }
+.bed { display: grid; justify-items: center; gap: .3rem; padding: .4rem .2rem .2rem; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; border-radius: 14px 14px 0 0; transition: background .3s ease, color .3s ease; }
+.bed svg { width: 100%; max-width: 92px; height: auto; overflow: visible; }
+.bed svg .plant { transform-origin: 50% 100%; transform-box: fill-box; transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
+.bed:hover svg .plant { transform: scale(1.05); }
+.bed[aria-selected="true"] { background: var(--card); color: var(--ink); }
+.bed[aria-selected="true"] svg .plant { animation: grow .6s cubic-bezier(.3,1.4,.5,1); }
+.bed .label { font-size: .62rem; letter-spacing: .14em; }
+.bed[aria-selected="true"] .label { color: var(--k); }
+.b1 { --k: var(--ocre); } .b2 { --k: var(--tallo); } .b3 { --k: var(--azulillo); } .b4 { --k: var(--lavanda); } .b5 { --k: var(--copihue); }
+@keyframes grow { from { transform: scale(.4); opacity: .3; } to { transform: scale(1); opacity: 1; } }
+.panel { margin-top: 0; padding: 1.2rem 1.2rem 1rem; background: var(--card); border: 1px solid var(--line); border-top: 0; }
+.panel[hidden] { display: none; }
+.panel .label { color: var(--k); }
+.panel h3 { font-family: var(--brand); font-weight: 600; font-size: 1.35rem; line-height: 1.2; margin: .2rem 0 .5rem; }
+.panel p { margin: 0; }
+.hint { color: var(--muted); font-size: .9rem; font-style: italic; margin-top: .8rem; }
+
+/* Desplegable de prompts y skills */
+.more { margin-top: 1.2rem; border: 1px solid var(--line); background: var(--card); }
+.more > summary { cursor: pointer; padding: .9rem 1.1rem; font-family: var(--display); font-size: .78rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; list-style: none; display: flex; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; margin-left: auto; }
+.more[open] > summary::after { content: "−"; }
+.more .in { padding: 0 1.1rem 1.1rem; }
+.more h3 { font-family: var(--display); font-size: .74rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 1.2rem 0 .6rem; }
+.tbl { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.45; }
+th { font-family: var(--display); font-weight: 500; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; text-align: left; color: var(--muted); padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--line); }
+td { padding: .55rem .5rem .55rem 0; border-bottom: 1px dotted var(--line); vertical-align: top; }
+td code { font-size: .84rem; }
+
+.pending { background: var(--pending); padding: .9rem 1.1rem; font-style: italic; }
+
+.eval { padding: 1.4rem 1.2rem; background: var(--copihue-soft); border: 1px solid var(--line); }
+.eval p { margin-bottom: 1.1rem; }
+
+footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; font-family: var(--display); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--copihue); }
+
+@media (min-width: 760px) {
+  .wrap { padding-block: 2rem 5rem; }
+  .demo { grid-template-columns: 360px minmax(0, 1fr); gap: 2.2rem; }
+  .phone { margin: 0; }
+  .cases { order: 0; }
+  .wide { margin-inline: -7rem; }
+}
+@media (max-width: 420px) { .phone { height: 600px; border-radius: 34px; padding: 9px; } .screen { border-radius: 26px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Christian Caro Ortiz</a>
+
+  <header class="cover">
+    <div class="cover-top">
+      <h1><b>bot</b>ánica</h1>
+      <svg class="sprig" viewBox="0 0 110 130" aria-hidden="true">
+        <path d="M58 128 C56 100 60 70 52 40" fill="none" stroke="var(--tallo)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M55 92 C40 86 32 74 30 62 C44 64 54 76 55 92Z" fill="var(--tallo)" opacity=".85"/>
+        <path d="M57 74 C70 70 80 60 82 48 C68 50 58 60 57 74Z" fill="var(--tallo)" opacity=".7"/>
+        <path d="M52 40 C60 34 74 34 80 42" fill="none" stroke="var(--tallo)" stroke-width="2.5" stroke-linecap="round"/>
+        <g transform="translate(80 42)"><path d="M0 0 C-9 4 -11 18 -6 28 L6 28 C11 18 9 4 0 0Z" fill="var(--copihue)"/><path d="M-6 28 L-3 33 L0 29 L3 33 L6 28Z" fill="var(--copihue)"/></g>
+        <g transform="translate(40 22)"><circle r="9" fill="var(--ocre)" opacity=".9"/><circle r="3.5" fill="var(--paper)"/></g>
+      </svg>
+    </div>
+    <p class="lede">Un agente que ordena el trabajo de jefatura con las reglas de cada liceo.</p>
+    <div class="chips" aria-label="Módulos de Botánica">
+      <span class="chip c1">Jefatura</span><span class="chip c2">Reglamento</span><span class="chip c3">Asignatura</span><span class="chip c4">Evaluación docente</span>
+    </div>
+    <p class="label meta">Prototipo · 2026 · Doctorado en Educación en Consorcio</p>
+  </header>
+
+  <section id="problema">
+    <h2>El problema</h2>
+    <p>Carolina es la profesora que imaginé para diseñar Botánica. Es profesora jefe de 2° medio y el domingo en la noche todavía tiene dos citaciones pendientes, el acta del consejo de curso y un caso de convivencia que no sabe cómo derivar.</p>
+    <p>Su nombre es inventado y su semana es real. En mis revisiones sobre bienestar docente, el profesorado describe un trabajo que se lleva a la casa y le quita el descanso. Botánica nació para quitarle a Carolina parte de ese trabajo.</p>
+  </section>
+
+  <section id="pruebalo">
+    <h2>Pruébalo</h2>
+    <p>Botánica es gratuita, funciona en el celular o en el computador y no pide cuenta ni datos de estudiantes. Esta demostración responde con el Reglamento Interno del Liceo Murialdo. También hay una versión para el <a href="https://christiancaro2601-maker.github.io/botanica-jefatura/san-nicolas/" target="_blank" rel="noopener">Liceo Bicentenario de San Nicolás</a>, en Ñuble.</p>
+    <div class="wide">
+      <div class="demo">
+        <div class="phone"><div class="screen" id="screen">
+          <iframe id="demo" title="Botánica funcionando" src="../botanica-jefatura/" loading="lazy"></iframe>
+        </div></div>
+        <div class="cases">
+          <span class="label meta">Prueba un caso de Carolina</span>
+          <button class="case k1" type="button" data-case="1" aria-pressed="false"><span class="n">1</span><span><span class="label">Consultar el reglamento</span><p>¿Qué se hace con los atrasos reiterados de un estudiante?</p><small>Responde con el fragmento del reglamento y su página.</small></span></button>
+          <button class="case k2" type="button" data-case="2" aria-pressed="false"><span class="n">2</span><span><span class="label">Jefatura de curso</span><p>Una citación a entrevista para un apoderado.</p><small>Botánica redacta el texto listo para completar.</small></span></button>
+          <p class="status" id="status" aria-live="polite">Toca un caso y mira cómo responde Botánica en el celular.</p>
+          <div><a class="btn alt" href="https://christiancaro2601-maker.github.io/botanica-jefatura/" target="_blank" rel="noopener">Abrir Botánica en otra pestaña →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="diseno">
+    <h2>Cómo se diseñó</h2>
+    <div class="garden">
+      <div class="beds" role="tablist" aria-label="Fases del diseño">
+        <button class="bed b1" role="tab" id="t1" aria-controls="f1" aria-selected="true" type="button">
+          <svg viewBox="0 0 80 110" aria-hidden="true"><g class="plant">
+            <ellipse cx="40" cy="98" rx="9" ry="6" fill="var(--ocre)"/>
+            <path d="M40 104 C38 107 35 108 33 110 M42 104 C44 107 47 108 49 110" stroke="var(--soil)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M40 92 C40 88 42 86 44 85" stroke="var(--tallo)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g></svg>
+          <span class="label">Empatizar</span>
+        </button>
+        <button class="bed b2" role="tab" id="t2" aria-controls="f2" aria-selected="false" type="button" tabindex="-1">
+          <svg viewBox="0 0 80 110" aria-hidden="true"><g class="plant">
+            <path d="M40 110 C40 96 40 86 40 76" stroke="var(--tallo)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M40 80 C34 72 26 72 22 76 C28 82 35 83 40 80Z" fill="var(--tallo)"/>
+            <path d="M40 80 C46 72 54 72 58 76 C52 82 45 83 40 80Z" fill="var(--tallo)" opacity=".8"/>
+          </g></svg>
+          <span class="label">Definir</span>
+        </button>
+        <button class="bed b3" role="tab" id="t3" aria-controls="f3" aria-selected="false" type="button" tabindex="-1">
+          <svg viewBox="0 0 80 110" aria-hidden="true"><g class="plant">
+            <path d="M40 110 C41 90 39 70 40 50" stroke="var(--tallo)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M40 92 C32 86 24 88 20 94 C28 98 35 97 40 92Z" fill="var(--tallo)"/>
+            <path d="M40 74 C48 66 56 66 60 72 C54 78 46 79 40 74Z" fill="var(--tallo)" opacity=".85"/>
+            <path d="M40 56 C35 48 28 48 25 52 C30 58 36 59 40 56Z" fill="var(--tallo)" opacity=".7"/>
+            <circle cx="40" cy="47" r="3.5" fill="var(--azulillo)"/>
+          </g></svg>
+          <span class="label">Idear</span>
+        </button>
+        <button class="bed b4" role="tab" id="t4" aria-controls="f4" aria-selected="false" type="button" tabindex="-1">
+          <svg viewBox="0 0 80 110" aria-hidden="true"><g class="plant">
+            <path d="M40 110 C42 84 38 58 40 30" stroke="var(--tallo)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M40 96 C31 90 22 92 18 98 C26 103 34 102 40 96Z" fill="var(--tallo)"/>
+            <path d="M40 80 C49 72 58 72 62 78 C56 85 47 85 40 80Z" fill="var(--tallo)" opacity=".85"/>
+            <path d="M40 62 C33 54 25 54 22 58 C27 65 34 66 40 62Z" fill="var(--tallo)" opacity=".75"/>
+            <path d="M40 46 C47 40 54 41 56 45 C51 50 45 50 40 46Z" fill="var(--tallo)" opacity=".7"/>
+            <path d="M40 31 C33 26 33 14 40 8 C47 14 47 26 40 31Z" fill="var(--lavanda)"/>
+            <path d="M40 31 C37 26 37 18 40 13" stroke="var(--paper)" stroke-width="1.2" fill="none" opacity=".6"/>
+          </g></svg>
+          <span class="label">Prototipar</span>
+        </button>
+        <button class="bed b5" role="tab" id="t5" aria-controls="f5" aria-selected="false" type="button" tabindex="-1">
+          <svg viewBox="0 0 80 110" aria-hidden="true"><g class="plant">
+            <path d="M38 110 C40 84 36 56 42 30 C46 18 56 14 62 20" stroke="var(--tallo)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M39 96 C30 90 21 92 17 98 C25 103 33 102 39 96Z" fill="var(--tallo)"/>
+            <path d="M39 78 C48 70 57 70 61 76 C55 83 46 83 39 78Z" fill="var(--tallo)" opacity=".85"/>
+            <path d="M40 58 C33 50 25 50 22 54 C27 61 34 62 40 58Z" fill="var(--tallo)" opacity=".75"/>
+            <g transform="translate(62 20)">
+              <path d="M0 0 C-10 4 -13 20 -8 34 L8 34 C13 20 10 4 0 0Z" fill="var(--copihue)"/>
+              <path d="M-8 34 L-5 40 L-2 35 L0 41 L2 35 L5 40 L8 34Z" fill="var(--copihue)"/>
+              <path d="M-3 6 C-6 14 -6 24 -4 32" stroke="var(--paper)" stroke-width="1.2" fill="none" opacity=".45"/>
+            </g>
+          </g></svg>
+          <span class="label">Testear</span>
+        </button>
+      </div>
+      <div class="panel b1" role="tabpanel" id="f1" aria-labelledby="t1"><span class="label">Fase 1 · Empatizar</span><h3>Escuchar al profesorado</h3><p>Partí de dos revisiones sobre cómo vive el profesorado su bienestar y de mis años como profesor jefe.</p></div>
+      <div class="panel b2" role="tabpanel" id="f2" aria-labelledby="t2" hidden><span class="label">Fase 2 · Definir</span><h3>Cambiar la pregunta</h3><p>La pregunta pasó de acompañar el bienestar a quitar trabajo administrativo con las reglas de cada liceo.</p></div>
+      <div class="panel b3" role="tabpanel" id="f3" aria-labelledby="t3" hidden><span class="label">Fase 3 · Idear</span><h3>Elegir la jefatura</h3><p>Descarté un chatbot de rutinas de autocuidado y elegí la jefatura, que concentra tareas que se repiten cada mes.</p></div>
+      <div class="panel b4" role="tabpanel" id="f4" aria-labelledby="t4" hidden><span class="label">Fase 4 · Prototipar</span><h3>De la IA a las reglas</h3><p>La primera versión respondía con IA y la reemplacé por reglas. Después sumé el reglamento, las asignaturas y la evaluación docente.</p></div>
+      <div class="panel b5" role="tabpanel" id="f5" aria-labelledby="t5" hidden><span class="label">Fase 5 · Testear</span><h3>Probarlo en el trabajo real</h3><p>Dos profesores lo usaron en su trabajo real. Les sirvió sobre todo en la jefatura y en la consulta del reglamento.</p></div>
+    </div>
+    <p class="hint">Toca cada planta para ver la fase.</p>
+  </section>
+
+<section id="ia">
+    <h2>El uso de la IA</h2>
+    <p>Construí Botánica conversando con Claude, de Anthropic. La IA leyó el reglamento y las Bases Curriculares, escribió el código y recorrió cada versión buscando errores. Yo definí el problema, tomé las decisiones y revisé cada cambio.</p>
+    <p>Botánica no usa IA cuando un docente la abre. Responde con reglas escritas en el código y cada respuesta muestra el documento y la página de donde sale. Una herramienta para docentes necesita respuestas predecibles.</p>
+    <details class="more">
+      <summary>Ver prompts y skills</summary>
+      <div class="in">
+        <h3>Solicitudes a la IA</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Fase</th><th>Solicitud</th><th>Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>Empatizar</td><td>Construir una persona y un mapa de experiencia anual del profesor jefe</td><td>Persona Carolina y mapa con los meses de mayor carga</td></tr>
+            <tr><td>Definir</td><td>Explicar el propósito del agente y sus límites, gratuito, sin IA durante el uso y sin datos de estudiantes</td><td>Primer prototipo con menú de jefatura, calendario del mes y redacción de textos</td></tr>
+            <tr><td>Idear</td><td>Proponer pantallas de inicio con una estética natural y alejada del verde</td><td>Tres propuestas en un lienzo de diseño</td></tr>
+            <tr><td>Prototipar</td><td>Extraer el reglamento por página, dividirlo en fragmentos y eliminar datos personales</td><td>Base del reglamento con su página en cada fragmento</td></tr>
+            <tr><td>Prototipar</td><td>Construir un buscador que acepte preguntas abiertas con las palabras del docente</td><td>Módulo Consultar el reglamento</td></tr>
+            <tr><td>Prototipar</td><td>Extraer y ordenar por nivel los objetivos de aprendizaje de las Bases Curriculares</td><td>Módulo Mi asignatura</td></tr>
+            <tr><td>Prototipar</td><td>Ordenar los plazos del Portafolio sin redactar sus respuestas</td><td>Módulo Evaluación docente</td></tr>
+            <tr><td>Testear</td><td>Generar un formulario que reciba los datos de uso solo con consentimiento</td><td>Registro de uso en Formularios de Google</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Skills de Claude</h3>
+        <p>Usé estas skills para apoyar el proceso de diseño y construcción.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Skill</th><th>Uso</th></tr></thead>
+          <tbody>
+            <tr><td><code>frontend-design</code></td><td>Diseño visual de la interfaz y del sistema Jardín generativo</td></tr>
+            <tr><td><code>artifact-design</code></td><td>Propuestas de pantalla de inicio y prototipo como página</td></tr>
+            <tr><td><code>normas-editoriales-christian</code></td><td>Revisión de los textos del agente y de los avances</td></tr>
+            <tr><td><code>docx</code></td><td>Avance 2 en Word, con figuras y referencias</td></tr>
+            <tr><td><code>pptx</code></td><td>Presentaciones de la propuesta inicial de septiembre</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Ciclo de iteración</h3>
+        <p>Claude generaba una versión, un navegador automático la recorría en busca de errores y yo revisaba el resultado. Mis observaciones volvían a Claude como cambios. El ciclo se repitió en cada etapa, desde la jefatura hasta la evaluación docente.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="aprendi">
+    <h2>Lo que aprendí</h2>
+    <p>Cambié varias veces la pregunta de diseño. Partí con un chatbot de rutinas de autocuidado y terminé en una herramienta que quita trabajo. El giro vino de contrastar cada idea con la evidencia y con mi experiencia en jefatura.</p>
+    <p>Con la IA aprendí a trabajar por ciclos cortos, y también a decidir dónde dejarla fuera.</p>
+  </section>
+
+  <section id="evalua">
+    <h2>Evalúa Botánica</h2>
+    <div class="eval">
+      <p>Pruébala y cuéntame si la usarías en tu liceo. Son seis preguntas y toma dos minutos.</p>
+      <a class="btn" id="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeIW-0m9ORjUMVaXucn5jLUbp49QfXw8qlePN8AMV-Fp5nhMw/viewform" target="_blank" rel="noopener">Responder la evaluación →</a>
+    </div>
+  </section>
+
+  <footer>
+    <a href="../">← Volver a la página principal</a>
+    <span>Noviembre de 2026</span>
+  </footer>
+</div>
+<script>
+{
+  /* Jardín de fases */
+  const tabs = Array.from(document.querySelectorAll('.bed'));
+  const select = (t) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      let j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      if (j !== null) { e.preventDefault(); tabs[j].focus(); select(tabs[j]); }
+    });
+  });
+
+  /* Botánica en el celular */
+  const URL_B = '../botanica-jefatura/';
+  const frame = document.getElementById('demo');
+  const statusEl = document.getElementById('status');
+  const caseBtns = Array.from(document.querySelectorAll('.case'));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const sameSite = location.hostname === 'christiancaro2601-maker.github.io' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
+  if (!sameSite) {
+    document.getElementById('screen').innerHTML =
+      '<div class="off"><span>Botánica funciona aquí cuando la página está publicada en el sitio.</span>' +
+      '<a class="btn" href="' + URL_B + '" target="_blank" rel="noopener">Abrir Botánica →</a></div>';
+  }
+
+  const doc = () => { try { return frame.contentDocument; } catch (e) { return null; } };
+  const findBtn = (d, text) => Array.from(d.querySelectorAll('button')).reverse()
+    .find((b) => b.offsetParent && b.innerText.replace(/\s+/g, ' ').includes(text));
+  const press = async (d, text) => {
+    for (let k = 0; k < 20; k++) {
+      const b = findBtn(d, text);
+      if (b) { b.click(); await wait(700); return true; }
+      await wait(150);
+    }
+    return false;
+  };
+  const reload = () => new Promise((res) => {
+    frame.addEventListener('load', () => res(), { once: true });
+    frame.src = URL_B + '?demo=' + Date.now();
+  });
+  const ask = async (d, q) => {
+    const fields = Array.from(d.querySelectorAll('input, textarea')).filter((e) => e.offsetParent && e.type !== 'hidden');
+    const f = fields[fields.length - 1];
+    if (!f) return false;
+    const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(f), 'value').set;
+    f.focus(); setter.call(f, q);
+    f.dispatchEvent(new Event('input', { bubbles: true }));
+    const send = findBtn(d, 'Buscar');
+    if (send) { send.click(); }
+    else {
+      const opts = { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true };
+      f.dispatchEvent(new KeyboardEvent('keydown', opts));
+    }
+    await wait(900);
+    return true;
+  };
+
+  let busy = false;
+  const run = async (n, btn) => {
+    if (!sameSite) { window.open(URL_B, '_blank', 'noopener'); return; }
+    if (busy) return;
+    busy = true;
+    caseBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    statusEl.textContent = 'Abriendo Botánica…';
+    if (window.innerWidth < 760) document.querySelector('.phone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    try {
+      await reload(); await wait(500);
+      const d = doc();
+      if (!d || !d.body) throw new Error('sin acceso');
+      await press(d, '7° básico a 2° medio');
+      if (n === '1') {
+        statusEl.textContent = 'Carolina pregunta por los atrasos…';
+        await press(d, 'Consultar el reglamento');
+        await ask(d, '¿Qué se hace con los atrasos reiterados de un estudiante?');
+        statusEl.textContent = 'Botánica responde con el reglamento y la página citada.';
+      } else {
+        statusEl.textContent = 'Carolina pide una citación…';
+        await press(d, 'Jefatura de curso');
+        await press(d, 'Redactar un texto');
+        await press(d, 'Citación a entrevista');
+        await press(d, 'Generar texto');
+        statusEl.textContent = 'Botánica deja el texto listo para completar y copiar.';
+      }
+    } catch (e) {
+      statusEl.textContent = 'No pude mostrar el caso aquí. Ábrelo en otra pestaña.';
+    }
+    busy = false;
+  };
+  caseBtns.forEach((b) => b.addEventListener('click', () => run(b.dataset.case, b)));
+}
+</script>
+</body>
+</html>
